@@ -1,0 +1,27 @@
+{
+  "format": "tinycrafter-model",
+  "version": 1,
+  "model": {
+    "id": "lakeside-studio-22",
+    "name": "Lakeside Studio 22",
+    "archetype": "Modern shed-roof studio with a wall of glass and a deck",
+    "description": "An example custom model: open studio with a big glass living wall, galley kitchen, rear bath and a small storage loft. Import it to see how custom models work.",
+    "sleeps": 2,
+    "roof": "shed",
+    "pitch": 3,
+    "glazing": "high",
+    "dims": {
+      "trailer":    { "length": 22, "width": 8,  "wallHeight": 8.5 },
+      "foundation": { "length": 24, "width": 12, "wallHeight": 9 }
+    },
+    "defaultFoundation": "trailer",
+    "porch": 4,
+    "layout": [
+      { "type": "bath", "len": 5.5 },
+      { "type": "kitchen", "len": 7 },
+      { "type": "living", "len": "flex" }
+    ],
+    "lofts": [ { "name": "Storage loft", "len": 5.5, "end": "rear" } ],
+    "door": { "porch": true }
+  }
+}

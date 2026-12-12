@@ -1,0 +1,28 @@
+{
+  "format": "tinycrafter-model",
+  "version": 1,
+  "model": {
+    "name": "My New Model",
+    "archetype": "One-line description of the style",
+    "description": "A few sentences shown on the Overview tab.",
+    "source": "https://link-to-the-inspiration (optional, for your notes)",
+    "sleeps": 2,
+    "roof": "gable",
+    "pitch": 8,
+    "dims": {
+      "trailer":    { "length": 24, "width": 8,  "wallHeight": 7.75 },
+      "foundation": { "length": 28, "width": 12, "wallHeight": 8 }
+    },
+    "defaultFoundation": "trailer",
+    "porch": 0,
+    "layout": [
+      { "type": "bedroom", "len": 9, "bed": "queen",
+        "split": [ { "type": "bedroom", "frac": 0.75 }, { "type": "closet", "frac": 0.25, "label": "Closet" } ] },
+      { "type": "bath", "len": 6 },
+      { "type": "kitchen", "len": 7 },
+      { "type": "living", "len": "flex" }
+    ],
+    "lofts": [ { "name": "Sleeping loft", "len": 9, "end": "rear" } ],
+    "door": { "segment": 3 }
+  }
+}

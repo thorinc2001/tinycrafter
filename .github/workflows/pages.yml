@@ -1,0 +1,55 @@
+name: Test and deploy TinyCrafter
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check web/js/app.js
+          node --check web/js/models.js
+          node --check web/js/prices.js
+          node --check web/js/engine.js
+          node --check web/js/drawings.js
+          node --check web/js/walkthrough.js
+      - name: Run regression tests
+        run: |
+          node tests/test_engine.js
+          node tests/test_drawings.js
+          node tests/test_clipping.js
+          node tests/test_roof_clearance.js
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: test-and-package
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

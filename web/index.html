@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyCrafter — Tiny Home Designer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 16 16 5l12 11v12H4z' fill='%23d9732b'/><rect x='13' y='19' width='6' height='9' fill='%23fff'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="28" height="28"><path d="M3 16 16 4l13 12" fill="none" stroke="#d9732b" stroke-width="3" stroke-linejoin="round"/><path d="M7 14v14h18V14" fill="#2c3a44"/><rect x="13.5" y="19" width="5" height="9" fill="#e7d3a8"/></svg>
+    <span>Tiny<b>Crafter</b></span>
+  </div>
+  <input id="projectName" class="project-name" placeholder="Untitled design" aria-label="Design name">
+  <div class="top-actions">
+    <span id="saveState" class="save-state"></span>
+    <button id="btnNew" class="btn ghost" title="Start over from the selected model">New</button>
+    <button id="btnOpen" class="btn ghost">Open…</button>
+    <button id="btnSave" class="btn">Save</button>
+    <button id="btnPrint" class="btn ghost" title="Print or save a PDF plan set">Print plan set</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="gallery" aria-label="Models">
+    <div class="side-title">Models</div>
+    <div id="modelList"></div>
+  </aside>
+
+  <main class="main">
+    <nav class="tabs" id="tabs" role="tablist">
+      <button data-tab="overview" class="active">Overview</button>
+      <button data-tab="plans">Plans</button>
+      <button data-tab="walk">3D Walkthrough</button>
+      <button data-tab="electrical">Electrical &amp; Power</button>
+      <button data-tab="plumbing">Plumbing &amp; Gas</button>
+      <button data-tab="materials">Materials</button>
+      <button data-tab="guide">Build Guide</button>
+      <button data-tab="prices">Prices</button>
+    </nav>
+    <section id="view" class="view"></section>
+    <section id="walkView" class="view walk-view" hidden>
+      <div class="walk-wrap">
+        <canvas id="walkCanvas"></canvas>
+        <div class="crosshair">+</div>
+        <div id="walkHud" class="walk-hud"></div>
+        <div class="walk-help" id="walkHelp">
+          <b>Click to look around</b> · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · mouse look · <kbd>Space</kbd> jump · <kbd>Ctrl</kbd> sprint · <kbd>Shift</kbd> sneak · <kbd>F</kbd> fly · ladders: hold <kbd>W</kbd> · <kbd>R</kbd> respawn · <kbd>Esc</kbd> release mouse
+        </div>
+        <div class="walk-views">
+          <button class="btn small" data-view="inside">Inside</button>
+          <button class="btn small" data-view="outside">Outside</button>
+          <button class="btn small" data-view="aerial">Aerial</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="options" aria-label="Design options">
+    <div class="side-title">Design options</div>
+    <div id="optionsPanel"></div>
+  </aside>
+</div>
+
+<dialog id="openDialog" class="dialog">
+  <form method="dialog">
+    <h3>Saved designs</h3>
+    <div id="projectList" class="project-list"></div>
+    <div class="dialog-actions"><button class="btn ghost" value="cancel">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="msgDialog" class="dialog">
+  <form method="dialog">
+    <h3 id="msgTitle"></h3>
+    <div id="msgBody"></div>
+    <div class="dialog-actions"><button class="btn" value="ok">OK</button></div>
+  </form>
+</dialog>
+
+<div id="printRoot" class="print-root"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
