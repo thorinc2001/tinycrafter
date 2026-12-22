@@ -32,6 +32,7 @@ jobs:
           node --check web/js/engine.js
           node --check web/js/drawings.js
           node --check web/js/walkthrough.js
+          node --check web/js/assets.js
       - name: Run regression tests
         run: |
           node tests/test_engine.js
